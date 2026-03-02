@@ -55,11 +55,19 @@ function Form() {
 				<>
 					<label>
 						Enter your first name:
-						<MyInput value={firstName} onChange={(e) => setFirstName(e.target.value)} shouldFocus={true} />
+						<MyInput
+							value={firstName}
+							onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFirstName(e.target.value)}
+							shouldFocus={true}
+						/>
 					</label>
 					<label>
 						Enter your last name:
-						<MyInput value={lastName} onChange={(e) => setLastName(e.target.value)} shouldFocus={false} />
+						<MyInput
+							value={lastName}
+							onChange={(e: React.ChangeEvent<HTMLInputElement>) => setLastName(e.target.value)}
+							shouldFocus={false}
+						/>
 					</label>
 					<p>
 						Hello, <b>{upper ? name.toUpperCase() : name}</b>
