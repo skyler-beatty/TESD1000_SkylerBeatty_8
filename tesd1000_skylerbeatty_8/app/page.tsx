@@ -7,6 +7,12 @@ import { initialTodos, createTodo, getVisibleTodos } from "./todos.js";
 import ContactList from "./ContactList.js";
 import EditContact from "./EditContact.js";
 
+type Contact = {
+	id: number;
+	name: string;
+	email: string;
+};
+
 const boxStyle: React.CSSProperties = {
 	display: "flex",
 	flexDirection: "column",
@@ -145,7 +151,7 @@ export function TodoList() {
 			<input value={text} onChange={(e) => setText(e.target.value)} />
 			<button onClick={handleAddClick}>Add</button>
 			<ul>
-				{visibleTodos.map((todo) => (
+				{visibleTodos.map((todo: { id: number; text: string; completed: boolean }) => (
 					<li key={todo.id}>{todo.completed ? <s>{todo.text}</s> : todo.text}</li>
 				))}
 			</ul>
@@ -154,11 +160,11 @@ export function TodoList() {
 }
 
 export function ContactManager() {
-	const [contacts, setContacts] = useState(initialContacts);
+	const [contacts, setContacts] = useState<Contact[]>(initialContacts);
 	const [selectedId, setSelectedId] = useState(0);
 	const selectedContact = contacts.find((c) => c.id === selectedId);
 
-	function handleSave(updatedData) {
+	function handleSave(updatedData: Contact) {
 		const nextContacts = contacts.map((c) => {
 			if (c.id === updatedData.id) {
 				return updatedData;
@@ -204,7 +210,7 @@ export function TextForm() {
 	const [showForm, setShowForm] = useState(true);
 	const [message, setMessage] = useState("");
 
-	function handleSubmit(e) {
+	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
 		e.preventDefault();
 		setShowForm(false);
 		sendMessage(message);
@@ -238,6 +244,6 @@ export function TextForm() {
 	);
 }
 
-function sendMessage(message) {
+function sendMessage(message: string) {
 	console.log("Sending message: " + message);
 }
